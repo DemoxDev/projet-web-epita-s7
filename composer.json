@@ -1,0 +1,20 @@
+{
+  "name": "demoxdev/music-school",
+  "description": "Music teacher/student management system starter skeleton",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\Controllers\\": "controllers/",
+      "App\\Models\\": "models/",
+      "App\\Includes\\": "Includes/",
+      "App\\Config\\": "config/"
+    },
+    "files": [
+      "config/db.php"
+    ]
+  }
+}
