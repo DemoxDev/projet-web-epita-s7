@@ -1,5 +1,16 @@
 # Documentation complète – Plateforme Music School
 
+## Sujet sur google docs
+Projet 3 : système de gestion d’élèves pour prof de musique
+
+Un professeur peut s'inscrire sur le site et proposer ses cours, les élèves peuvent s’inscrire auprès d’un prof pour avoir des cours.
+
+Un calendrier sera proposé par le prof aux élèves, les élèves s’y inscrivent. Les élèves doivent pouvoir signaler leur absence.
+
+Système de notation et commentaire des élèves envers les profs.
+
+Créer un panel d'administration pour modérer les comptes et les commentaires
+
 ## 1. Vue d'ensemble
 
 Cette application fournit un squelette MVC léger pour le projet « Music School ». Elle cible un hébergement Apache/PHP 8.1+ et une base MariaDB nommée `projet_web_3`. L'objectif est de proposer aux professeurs et aux élèves une interface commune pour gérer inscriptions, créneaux, absences et avis, tout en restant facilement extensible.

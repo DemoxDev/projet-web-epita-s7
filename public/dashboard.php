@@ -12,6 +12,12 @@ if (empty($_SESSION['user_id'])) {
     exit;
 }
 
+// Redirect teachers to their dashboard
+if ($_SESSION['user_role'] === 'teacher') {
+    header('Location: teacher_dashboard.php');
+    exit;
+}
+
 $pageTitle = 'Tableau de bord';
 Layout::renderHeader($pageTitle);
 ?>

@@ -33,7 +33,14 @@ Layout::renderHeader($pageTitle);
             <p class="text-secondary mb-4">Rejoignez la plateforme en tant que professeur ou élève.</p>
             <?php if ($message !== null): ?>
                 <div class="alert <?php echo $isSuccess ? 'alert-success' : 'alert-danger'; ?>" data-flash>
-                    <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+                    <?php 
+                    // If message contains HTML (like verification links), render it; otherwise escape it
+                    if ($isSuccess && (strpos($message, '<a href') !== false || strpos($message, 'Lien de vérification') !== false)) {
+                        echo $message;
+                    } else {
+                        echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+                    }
+                    ?>
                 </div>
             <?php endif; ?>
             <form method="POST" class="row g-3" novalidate>
