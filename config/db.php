@@ -65,11 +65,11 @@ function env(string $key, mixed $default = null): mixed
 loadEnv();
 
 if (!defined('DB_HOST')) {
-    define('DB_HOST', env('DB_HOST', 'localhost'));
-    define('DB_PORT', env('DB_PORT', '3306'));
-    define('DB_NAME', env('DB_NAME', 'projet_web_3'));
-    define('DB_USER', env('DB_USER', 'musicSchool'));
-    define('DB_PASS', env('DB_PASS', 'N!zXbEGcVjf36*X7W5nR'));
+    define('DB_HOST', env('DB_HOST'));
+    define('DB_PORT', env('DB_PORT'));
+    define('DB_NAME', env('DB_NAME'));
+    define('DB_USER', env('DB_USER'));
+    define('DB_PASS', env('DB_PASS', ''));
     define('DB_CHARSET', env('DB_CHARSET', 'utf8mb4'));
     define('MAIL_FROM', env('MAIL_FROM', 'no-reply@cristian.mesina.13h37.io'));
     define('MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Système Inscription'));
@@ -83,7 +83,23 @@ function getDbConnection(): PDO {
         return $pdo;
     }
 
-    $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', DB_HOST, DB_PORT, DB_NAME, DB_CHARSET);
+    $socket = env('DB_SOCKET');
+    if ($socket) {
+        $dsn = sprintf('mysql:unix_socket=%s;dbname=%s;charset=%s', $socket, DB_NAME, DB_CHARSET);
+    } else {
+        $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', DB_HOST, DB_PORT, DB_NAME, DB_CHARSET);
+    }
+
+    $missing = [];
+    foreach (['DB_HOST' => DB_HOST, 'DB_NAME' => DB_NAME, 'DB_USER' => DB_USER] as $key => $value) {
+        if ($value === null || $value === '') {
+            $missing[] = $key;
+        }
+    }
+
+    if ($missing) {
+        throw new DatabaseConnectionException('Database configuration missing: ' . implode(', ', $missing));
+    }
 
     try {
         $pdo = new PDO($dsn, DB_USER, DB_PASS, [
