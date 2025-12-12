@@ -71,7 +71,7 @@ if (!defined('DB_HOST')) {
     define('DB_USER', env('DB_USER'));
     define('DB_PASS', env('DB_PASS', ''));
     define('DB_CHARSET', env('DB_CHARSET', 'utf8mb4'));
-    define('MAIL_FROM', env('MAIL_FROM', 'no-reply@cristian.mesina.13h37.io'));
+    define('MAIL_FROM', env('MAIL_FROM'));
     define('MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Système Inscription'));
 }
 
