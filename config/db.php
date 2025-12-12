@@ -32,6 +32,8 @@ function getDbConnection(): PDO {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
+        // Explicitly set charset to ensure UTF-8
+        $pdo->exec("SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'");
     } catch (PDOException $exception) {
         throw new DatabaseConnectionException('Database connection failed: ' . $exception->getMessage());
     }

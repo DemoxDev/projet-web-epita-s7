@@ -44,8 +44,13 @@ class AuthController
             }
 
             $link = $this->generateVerificationLink($token);
-            $this->sendVerificationEmail($email, $name, $link);
-            $response = $this->success('Inscription réussie. Vérifiez vos emails pour activer votre compte.');
+            $emailSent = $this->sendVerificationEmail($email, $name, $link);
+            if ($emailSent) {
+                $response = $this->success('Inscription réussie. Vérifiez vos emails pour activer votre compte.');
+            } else {
+                // On Windows/development, email might fail - show link directly
+                $response = $this->success('Inscription réussie. Lien de vérification: <a href="' . htmlspecialchars($link, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($link, ENT_QUOTES, 'UTF-8') . '</a>');
+            }
         } catch (InvalidArgumentException $exception) {
             $response = $this->error($exception->getMessage());
         } catch (Throwable $exception) {
@@ -103,7 +108,7 @@ class AuthController
         return [true, 'Votre compte est maintenant vérifié.'];
     }
 
-    private function sendVerificationEmail(string $email, string $name, string $link): void
+    private function sendVerificationEmail(string $email, string $name, string $link): bool
     {
         $subject = 'Vérifiez votre compte';
         $htmlBody = sprintf('<p>Bonjour %s,</p><p>Merci pour votre inscription. Cliquez sur ce lien pour activer votre compte :</p><p><a href="%s">%s</a></p>', htmlspecialchars($name, ENT_QUOTES, 'UTF-8'), $link, $link);
@@ -111,18 +116,27 @@ class AuthController
 
         $mailerClass = '\\PHPMailer\\PHPMailer\\PHPMailer';
         if (class_exists($mailerClass)) {
-            $mailer = new $mailerClass(true);
-            $mailer->isSendmail();
-            $mailer->CharSet = 'UTF-8';
-            $mailer->Encoding = 'base64';
-            $mailer->setFrom(MAIL_FROM, MAIL_FROM_NAME);
-            $mailer->addAddress($email, $name);
-            $mailer->isHTML(true);
-            $mailer->Subject = $subject;
-            $mailer->Body = $htmlBody;
-            $mailer->AltBody = $textBody;
-            $mailer->send();
-            return;
+            try {
+                $mailer = new $mailerClass(true);
+                // On Windows, sendmail doesn't exist, so use mail() function instead
+                if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+                    // Skip PHPMailer on Windows, use mail() function directly
+                } else {
+                    $mailer->isSendmail();
+                    $mailer->CharSet = 'UTF-8';
+                    $mailer->Encoding = 'base64';
+                    $mailer->setFrom(MAIL_FROM, MAIL_FROM_NAME);
+                    $mailer->addAddress($email, $name);
+                    $mailer->isHTML(true);
+                    $mailer->Subject = $subject;
+                    $mailer->Body = $htmlBody;
+                    $mailer->AltBody = $textBody;
+                    $mailer->send();
+                    return true;
+                }
+            } catch (Throwable $e) {
+                // If PHPMailer fails, fall back to mail() function
+            }
         }
 
         $headers = [
@@ -131,7 +145,8 @@ class AuthController
             'From: ' . MAIL_FROM_NAME . ' <' . MAIL_FROM . '>',
         ];
 
-        mail($email, $subject, $htmlBody, implode("\r\n", $headers));
+        $result = @mail($email, $subject, $htmlBody, implode("\r\n", $headers));
+        return $result !== false;
     }
 
     private function assertRegistrationPayload(array $payload): void
