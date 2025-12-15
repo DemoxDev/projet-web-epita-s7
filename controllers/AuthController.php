@@ -6,8 +6,8 @@ use App\Models\UserModel;
 use InvalidArgumentException;
 use Throwable;
 use function App\Config\getDbConnection;
-use const App\Config\MAIL_FROM;
-use const App\Config\MAIL_FROM_NAME;
+use const \MAIL_FROM;
+use const \MAIL_FROM_NAME;
 
 class AuthController
 {
