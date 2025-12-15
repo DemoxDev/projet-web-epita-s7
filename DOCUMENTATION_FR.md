@@ -59,6 +59,8 @@ Il documente l’usage DDEV, l’accès au site `http://projet-web-epita-s7.ddev
 Ce projet est prévu pour tourner facilement en local via **DDEV** (Docker) afin d'éviter d'installer MariaDB/SMTP/etc. sur la machine.  
 URL locale DDEV (projet démarré) : http://projet-web-epita-s7.ddev.site/
 
+### NOTE: referrez-vous sur le site officiel de ddev pour des étapes d'installation pour votre environnement de développement (windows, ubuntu, ...): [DDEV Installation Docs](https://docs.ddev.com/en/stable/users/install/ddev-installation/)
+
 ### Pré-requis
 
 - Docker (daemon opérationnel, `docker ps` OK).
