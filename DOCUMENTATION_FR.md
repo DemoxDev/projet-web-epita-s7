@@ -51,6 +51,117 @@ Cette application fournit un squelette MVC léger pour le projet « Music Schoo
 4. **Layout** – Toutes les pages encapsulent le contenu entre `Layout::renderHeader()` et `Layout::renderFooter()` : cette classe gère la barre de navigation, charge les CDN Bootstrap/Font Awesome/FullCalendar/jQuery et inclut les assets locaux.
 5. **Redirections & session** – Après authentification (`AuthController::login`), les informations utilisateur (id, email, rôle) sont stockées en session et utilisées dans `dashboard.php` ou la navbar pour adapter l'UI. `logout.php` détruit la session puis redirige vers `login.php`.
 
+Voici un bloc Markdown prêt à **ajouter** dans votre `README.md` (par ex. après “## 3. Cycle de requête…” ou en section “Développement local”).  
+Il documente l’usage DDEV, l’accès au site `http://projet-web-epita-s7.ddev.site/`, et l’accès à Mailpit (via `ddev mailpit` ou l’URL indiquée par DDEV, typiquement `https://<projet>.ddev.site:8026`).
+
+## Développement local (DDEV)
+
+Ce projet est prévu pour tourner facilement en local via **DDEV** (Docker) afin d'éviter d'installer MariaDB/SMTP/etc. sur la machine.  
+URL locale DDEV (projet démarré) : http://projet-web-epita-s7.ddev.site/
+
+### Pré-requis
+
+- Docker (daemon opérationnel, `docker ps` OK).
+- Docker Compose (plugin `docker compose` ou binaire `docker-compose`).
+- DDEV.
+- mkcert + `mkcert -install` (recommandé pour HTTPS local).
+
+> Un script d’aide existe : `./ddev_setup.sh` (ne fait qu’un check et vous dit quoi installer si manquant).
+
+### Démarrage rapide
+
+```sh
+# depuis la racine du repo
+chmod +x ddev_setup.sh
+./ddev_setup.sh
+
+# ou manuellement :
+ddev start
+ddev describe
+```
+
+### Base de données (MariaDB dans DDEV)
+
+La base **par défaut** dans DDEV s'appelle `db` (host: `db`, user: `db`, pass: `db`).  
+Deux options :
+
+1) Importer un dump :
+```sh
+# exemple si vous avez un dump SQL
+ddev import-db --src=database/dump.sql
+```
+
+2) Exécuter le schéma :
+```sh
+ddev mysql < database/schema.sql
+```
+
+> Si `schema.sql` contient un `DROP DATABASE/CREATE DATABASE projet_web_3`, il faudra l'adapter pour la base `db` (ou créer la base et importer dedans).
+
+### Variables d'environnement (local)
+
+Exemple `.env.local` (pour DDEV) :
+
+```env
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://projet-web-epita-s7.ddev.site
+
+DB_HOST=db
+DB_PORT=3306
+DB_NAME=db
+DB_USER=db
+DB_PASS=db
+DB_CHARSET=utf8mb4
+DB_SOCKET=
+
+# SMTP local: Mailpit (capture d’emails)
+SMTP_MODE=smtp
+SMTP_HOST=mailpit
+SMTP_PORT=1025
+SMTP_SECURITY=null
+SMTP_USER=null
+SMTP_PASS=null
+
+MAIL_FROM=no-reply@localhost
+MAIL_FROM_NAME="Système Inscription"
+```
+
+### Emails (Mailpit)
+
+DDEV intercepte les emails sortants via Mailpit.
+
+- Ouvrir l'interface Mailpit :
+```sh
+ddev mailpit
+```
+- Alternative : aller sur l’URL fournie par `ddev describe` (souvent https://projet-web-epita-s7.ddev.site:8026)
+
+Ports (info) :
+- SMTP (app → Mailpit) : 1025
+- UI Mailpit : 8025 (http) / 8026 (https)
+
+### Commandes utiles
+
+```sh
+ddev start
+ddev stop
+ddev restart
+ddev describe
+ddev logs -f
+ddev ssh
+ddev mysql
+```
+
+### Dépannage rapide
+
+Si vous voyez l'erreur `docker-credential-desktop: executable file not found` lors des pulls,
+vérifiez `~/.docker/config.json` et supprimez `"credsStore": "desktop"` si vous n'utilisez pas Docker Desktop.
+
+
+Mailpit écoute **par défaut** en SMTP sur `1025` (sans auth ni TLS), ce qui correspond bien à votre `SMTP_HOST=mailpit` / `SMTP_PORT=1025` en local.
+Côté UI, DDEV expose Mailpit via le routeur et la doc indique l’accès typique sur `https://<projet>.ddev.site:8026`, ou via la commande `ddev mailpit`.
+
 ## 4. Détails du layout & des assets
 
 - **`Includes/Layout.php`** commence par démarrer la session si nécessaire, définit la structure HTML5 et inclut les CDN :
