@@ -64,16 +64,15 @@ function env(string $key, mixed $default = null): mixed
 // Database configuration inspired by prior Architecture WEB project.
 loadEnv();
 
-if (!defined('DB_HOST')) {
-    define('DB_HOST', env('DB_HOST'));
-    define('DB_PORT', env('DB_PORT'));
-    define('DB_NAME', env('DB_NAME'));
-    define('DB_USER', env('DB_USER'));
-    define('DB_PASS', env('DB_PASS', ''));
-    define('DB_CHARSET', env('DB_CHARSET', 'utf8mb4'));
-    define('MAIL_FROM', env('MAIL_FROM'));
-    define('MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Système Inscription'));
-}
+defined('DB_HOST')      || define('DB_HOST', env('DB_HOST'));
+defined('DB_PORT')      || define('DB_PORT', env('DB_PORT'));
+defined('DB_NAME')      || define('DB_NAME', env('DB_NAME'));
+defined('DB_USER')      || define('DB_USER', env('DB_USER'));
+defined('DB_PASS')      || define('DB_PASS', env('DB_PASS', ''));
+defined('DB_CHARSET')   || define('DB_CHARSET', env('DB_CHARSET', 'utf8mb4'));
+
+defined('MAIL_FROM')      || define('MAIL_FROM', env('MAIL_FROM'));
+defined('MAIL_FROM_NAME') || define('MAIL_FROM_NAME', env('MAIL_FROM_NAME', 'Système Inscription'));
 
 // Use this helper from controllers/models instead of duplicating PDO code.
 function getDbConnection(): PDO {
