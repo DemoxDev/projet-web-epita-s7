@@ -13,7 +13,11 @@ class AppointmentModel
                    c.title as course_title,
                    u.name as student_name, 
                    u.email as student_email,
-                   COUNT(ce.id) as enrolled_count
+                   COUNT(DISTINCT ce.id) as enrolled_count,
+                   (SELECT COUNT(*) FROM appointments a2 
+                    WHERE a2.recurrence_group_id = a.recurrence_group_id 
+                    AND a2.recurrence_group_id IS NOT NULL
+                    AND a2.teacher_id = a.teacher_id) as recurrence_count
             FROM appointments a
             LEFT JOIN courses c ON a.course_id = c.id
             LEFT JOIN users u ON a.student_id = u.id
@@ -37,7 +41,16 @@ class AppointmentModel
 
         $stmt = getDbConnection()->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetchAll() ?: [];
+        $results = $stmt->fetchAll() ?: [];
+        
+        // Ensure recurrence_count is set to 0 if recurrence_group_id is null
+        foreach ($results as &$result) {
+            if (empty($result['recurrence_group_id'])) {
+                $result['recurrence_count'] = 0;
+            }
+        }
+        
+        return $results;
     }
 
     public function findById(int $appointmentId, int $teacherId): ?array
@@ -76,12 +89,13 @@ class AppointmentModel
     public function create(array $data): int
     {
         $stmt = getDbConnection()->prepare('
-            INSERT INTO appointments (teacher_id, course_id, start_time, end_time, max_students, status)
-            VALUES (:teacher_id, :course_id, :start_time, :end_time, :max_students, :status)
+            INSERT INTO appointments (teacher_id, course_id, recurrence_group_id, start_time, end_time, max_students, status)
+            VALUES (:teacher_id, :course_id, :recurrence_group_id, :start_time, :end_time, :max_students, :status)
         ');
         $stmt->execute([
             'teacher_id' => $data['teacher_id'],
             'course_id' => $data['course_id'] ?? null,
+            'recurrence_group_id' => $data['recurrence_group_id'] ?? null,
             'start_time' => $data['start_time'],
             'end_time' => $data['end_time'],
             'max_students' => $data['max_students'] ?? null,
@@ -131,6 +145,34 @@ class AppointmentModel
         ');
         $stmt->execute(['teacher_id' => $teacherId]);
         return $stmt->fetch() ?: [];
+    }
+
+    public function countByRecurrenceGroup(string $recurrenceGroupId, int $teacherId): int
+    {
+        $stmt = getDbConnection()->prepare('
+            SELECT COUNT(*) as count
+            FROM appointments
+            WHERE recurrence_group_id = :recurrence_group_id AND teacher_id = :teacher_id
+        ');
+        $stmt->execute([
+            'recurrence_group_id' => $recurrenceGroupId,
+            'teacher_id' => $teacherId,
+        ]);
+        $result = $stmt->fetch();
+        return (int) ($result['count'] ?? 0);
+    }
+
+    public function deleteByRecurrenceGroup(string $recurrenceGroupId, int $teacherId): int
+    {
+        $stmt = getDbConnection()->prepare('
+            DELETE FROM appointments
+            WHERE recurrence_group_id = :recurrence_group_id AND teacher_id = :teacher_id
+        ');
+        $stmt->execute([
+            'recurrence_group_id' => $recurrenceGroupId,
+            'teacher_id' => $teacherId,
+        ]);
+        return $stmt->rowCount();
     }
 }
 
