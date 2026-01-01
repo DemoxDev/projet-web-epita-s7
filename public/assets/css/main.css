@@ -8,3 +8,64 @@ body {
     border-radius: 18px;
     box-shadow: 0 20px 35px -25px rgba(15, 23, 42, 0.45);
 }
+
+/* Recurrence dialog styles */
+#recurrenceOptions .card {
+    border: 1px solid #dee2e6;
+}
+
+#recurrenceOptions .btn-check:checked + .btn-outline-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+}
+
+/* Calendar styles */
+#calendar {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    min-height: 600px;
+}
+
+.fc-theme-standard td, .fc-theme-standard th {
+    border-color: #e0e0e0;
+}
+
+.fc-event {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.85em;
+}
+
+.fc-event:hover {
+    opacity: 0.9;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.fc-daygrid-day-number, .fc-col-header-cell-cushion {
+    color: #1a1a1a;
+}
+
+.fc-timegrid-slot {
+    height: 2.5em;
+}
+
+.fc-toolbar-title {
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+.fc-button-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.fc-button-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+.fc-button-primary:not(:disabled).fc-button-active {
+    background-color: #0a58ca;
+    border-color: #0a58ca;
+}
