@@ -1,4 +1,5 @@
 <?php
+echo "DEBUG: Start"; 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -7,6 +8,7 @@ session_start();
 declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
+echo "DEBUG: bootstrap included";
 
 use App\Models\AppointmentModel;
 
@@ -17,10 +19,15 @@ if (empty($_SESSION['user_id']) || $_SESSION['user_role'] !== 'student') {
 
 $studentId = (int)$_SESSION['user_id'];
 $appointmentModel = new AppointmentModel();
+echo "DEBUG: model instantiated";
+
 $upcomingAppointments = $appointmentModel->findUpcomingByStudent($studentId, 3);
+echo "DEBUG: appointments fetched";
 
 $pageTitle = 'Tableau de bord Étudiant';
 include __DIR__ . '/../Includes/header.php';
+echo "DEBUG: header included";
+die();
 ?>
 
 <div class="container mt-4">
