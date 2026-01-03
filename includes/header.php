@@ -24,6 +24,8 @@ if (session_status() === PHP_SESSION_NONE) {
       <ul class="navbar-nav ms-auto">
         <?php if (!empty($_SESSION['user_role'])): ?>
             <li class="nav-item"><a class="nav-link" href="/public/dashboard.php">Tableau de bord</a></li>
+            <li class="nav-item"><a class="nav-link" href="/public/teachers_list.php">Nos professeurs</a></li>
+            <li class="nav-item"><a class="nav-link" href="/public/my_schedule.php">Mon planning</a></li>
             <li class="nav-item"><a class="nav-link" href="/public/logout.php">Se déconnecter</a></li>
         <?php else: ?>
             <li class="nav-item"><a class="nav-link" href="/public/login.php">Connexion</a></li>

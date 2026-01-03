@@ -14,6 +14,14 @@ class UserModel
         return $user ?: null;
     }
 
+    public function findById(int $id): ?array
+    {
+        $stmt = getDbConnection()->prepare('SELECT id, name, email, role, bio FROM users WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+        return $user ?: null;
+    }
+
     public function create(array $data): int
     {
         $stmt = getDbConnection()->prepare('INSERT INTO users (name, email, password, role, bio, created_at, verification_token) VALUES (:name, :email, :password, :role, :bio, NOW(), :token)');
@@ -27,6 +35,13 @@ class UserModel
         ]);
 
         return (int) getDbConnection()->lastInsertId();
+    }
+
+    public function findByRole(string $role): array
+    {
+        $stmt = getDbConnection()->prepare('SELECT id, name, email, role, bio FROM users WHERE role = :role');
+        $stmt->execute(['role' => $role]);
+        return $stmt->fetchAll();
     }
 
     public function updateToken(int $userId, ?string $token): void

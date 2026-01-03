@@ -2,74 +2,48 @@
 
 namespace App\Models;
 
+use PDO;
+
 use function App\Config\getDbConnection;
 
 class ReviewModel
 {
-    public function findByTeacher(int $teacherId): array
+    public function getReviewsByTeacherId(int $teacherId): array
     {
-        $stmt = getDbConnection()->prepare('
-            SELECT r.*, u.name as student_name, u.email as student_email
-            FROM reviews r
-            INNER JOIN users u ON r.student_id = u.id
-            WHERE r.teacher_id = :teacher_id
-            ORDER BY r.created_at DESC
-        ');
+        $stmt = getDbConnection()->prepare('SELECT * FROM reviews WHERE teacher_id = :teacher_id ORDER BY created_at DESC');
         $stmt->execute(['teacher_id' => $teacherId]);
-        return $stmt->fetchAll() ?: [];
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getAverageRating(int $teacherId): float
+    public function getAverageRatingByTeacherId(int $teacherId): float
     {
-        $stmt = getDbConnection()->prepare('
-            SELECT AVG(rating) as average
-            FROM reviews
-            WHERE teacher_id = :teacher_id
-        ');
+        $stmt = getDbConnection()->prepare('SELECT AVG(rating) as average_rating FROM reviews WHERE teacher_id = :teacher_id');
         $stmt->execute(['teacher_id' => $teacherId]);
-        $result = $stmt->fetch();
-        return round((float) ($result['average'] ?? 0), 2);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return (float) ($result['average_rating'] ?? 0.0);
     }
 
-    public function getRatingCount(int $teacherId): int
+    public function create(array $data): int
     {
-        $stmt = getDbConnection()->prepare('
-            SELECT COUNT(*) as count
-            FROM reviews
-            WHERE teacher_id = :teacher_id
-        ');
-        $stmt->execute(['teacher_id' => $teacherId]);
-        $result = $stmt->fetch();
-        return (int) ($result['count'] ?? 0);
-    }
-
-    public function getRatingDistribution(int $teacherId): array
-    {
-        $stmt = getDbConnection()->prepare('
-            SELECT rating, COUNT(*) as count
-            FROM reviews
-            WHERE teacher_id = :teacher_id
-            GROUP BY rating
-            ORDER BY rating DESC
-        ');
-        $stmt->execute(['teacher_id' => $teacherId]);
-        return $stmt->fetchAll() ?: [];
-    }
-
-    public function addResponse(int $reviewId, int $teacherId, string $response): bool
-    {
-        $stmt = getDbConnection()->prepare('
-            UPDATE reviews 
-            SET teacher_response = :response, response_date = NOW()
-            WHERE id = :id AND teacher_id = :teacher_id
-        ');
+        $stmt = getDbConnection()->prepare('INSERT INTO reviews (student_id, teacher_id, rating, comment, created_at) VALUES (:student_id, :teacher_id, :rating, :comment, NOW())');
         $stmt->execute([
-            'response' => $response,
-            'id' => $reviewId,
-            'teacher_id' => $teacherId,
+            'student_id' => $data['student_id'],
+            'teacher_id' => $data['teacher_id'],
+            'rating' => $data['rating'],
+            'comment' => $data['comment'],
         ]);
 
-        return $stmt->rowCount() > 0;
+        return (int) getDbConnection()->lastInsertId();
+    }
+
+    public function hasStudentCompletedLessonWithTeacher(int $studentId, int $teacherId): bool
+    {
+        $stmt = getDbConnection()->prepare('SELECT COUNT(*) FROM appointments WHERE student_id = :student_id AND teacher_id = :teacher_id AND status = :status AND end_time < NOW()');
+        $stmt->execute([
+            'student_id' => $studentId,
+            'teacher_id' => $teacherId,
+            'status' => 'booked', // Assuming 'booked' means completed after end_time has passed
+        ]);
+        return $stmt->fetchColumn() > 0;
     }
 }
-
