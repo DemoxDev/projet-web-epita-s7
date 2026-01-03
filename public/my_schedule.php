@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\AppointmentModel;
+use App\Includes\Layout;
 
 if (empty($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -35,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signal_absence'])) {
 $appointments = $appointmentModel->findByStudent($studentId);
 
 $pageTitle = 'Mon planning';
-include __DIR__ . '/../Includes/header.php';
+Layout::renderHeader($pageTitle);
 ?>
 
 <div class="container mt-5">
@@ -95,5 +96,5 @@ include __DIR__ . '/../Includes/header.php';
 </div>
 
 <?php
-include __DIR__ . '/../Includes/footer.php';
+Layout::renderFooter();
 ?>

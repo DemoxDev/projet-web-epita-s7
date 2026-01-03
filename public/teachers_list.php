@@ -2,12 +2,13 @@
 require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\UserModel;
+use App\Includes\Layout;
 
 $userModel = new UserModel();
 $teachers = $userModel->findByRole('teacher');
 
 $pageTitle = 'Nos professeurs';
-include __DIR__ . '/../Includes/header.php';
+Layout::renderHeader($pageTitle);
 ?>
 
 <div class="container mt-5">
@@ -34,5 +35,5 @@ include __DIR__ . '/../Includes/header.php';
 </div>
 
 <?php
-include __DIR__ . '/../Includes/footer.php';
+Layout::renderFooter();
 ?>

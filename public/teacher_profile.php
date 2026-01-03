@@ -3,6 +3,7 @@ require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\UserModel;
 use App\Models\ReviewModel;
+use App\Includes\Layout;
 
 $teacherId = $_GET['id'] ?? null;
 if (!$teacherId) {
@@ -29,7 +30,7 @@ if (!empty($_SESSION['user_id']) && $_SESSION['user_role'] === 'student') {
 
 
 $pageTitle = 'Profil de ' . htmlspecialchars($teacher['name']);
-include __DIR__ . '/../Includes/header.php';
+Layout::renderHeader($pageTitle);
 ?>
 
 <div class="container mt-5">
@@ -123,7 +124,7 @@ include __DIR__ . '/../Includes/header.php';
 
 
 <?php
-include __DIR__ . '/../Includes/footer.php';
+Layout::renderFooter();
 ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

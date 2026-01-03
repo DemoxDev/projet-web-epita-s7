@@ -2,13 +2,10 @@
 declare(strict_types=1);
 session_start();
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\AppointmentModel;
+use App\Includes\Layout;
 
 if (empty($_SESSION['user_id']) || $_SESSION['user_role'] !== 'student') {
     header('Location: login.php');
@@ -20,7 +17,7 @@ $appointmentModel = new AppointmentModel();
 $upcomingAppointments = $appointmentModel->findUpcomingByStudent($studentId, 3);
 
 $pageTitle = 'Tableau de bord Étudiant';
-include __DIR__ . '/../Includes/header.php';
+Layout::renderHeader($pageTitle);
 ?>
 
 <div class="container mt-4">
@@ -83,5 +80,5 @@ include __DIR__ . '/../Includes/header.php';
 </div>
 
 <?php
-include __DIR__ . '/../Includes/footer.php';
+Layout::renderFooter();
 ?>
