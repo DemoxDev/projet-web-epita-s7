@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use PDO;
+// Import de la fonction de connexion propre à votre projet
+use function App\Config\getDbConnection; 
 
 class AdminController
 {
@@ -11,7 +13,8 @@ class AdminController
 
     public function __construct()
     {
-        $this->db = \App\Includes\Database::getInstance();
+        // CORRECTION : On utilise la fonction existante du projet au lieu de la classe introuvable
+        $this->db = getDbConnection();
     }
 
     /**
@@ -68,7 +71,7 @@ class AdminController
     public function deleteUser(int $userId): array
     {
         try {
-            // 1. Récupérer les infos
+            // 1. Récupérer les infos pour l'email
             $stmt = $this->db->prepare("SELECT email, name FROM users WHERE id = :id");
             $stmt->execute(['id' => $userId]);
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -87,9 +90,10 @@ class AdminController
             $headers = 'From: no-reply@musicschool.com' . "\r\n" .
                        'Reply-To: contact@musicschool.com';
 
+            // Le @ évite d'afficher une erreur si le serveur mail n'est pas configuré en local
             @mail($to, $subject, $message, $headers);
 
-            // 3. Supprimer
+            // 3. Supprimer l'utilisateur
             $sql = "DELETE FROM users WHERE id = :id";
             $deleteStmt = $this->db->prepare($sql);
             $deleteStmt->execute(['id' => $userId]);
@@ -97,7 +101,7 @@ class AdminController
             return [true, "L'utilisateur a été notifié et supprimé."];
 
         } catch (\Exception $e) {
-            return [false, "Erreur : " . $e->getMessage()];
+            return [false, "Erreur lors de la suppression : " . $e->getMessage()];
         }
     }
 
@@ -109,7 +113,7 @@ class AdminController
             $stmt->execute(['id' => $reviewId]);
             return [true, "L'avis a été supprimé."];
         } catch (\Exception $e) {
-            return [false, "Erreur : " . $e->getMessage()];
+            return [false, "Erreur lors de la suppression : " . $e->getMessage()];
         }
     }
 }
