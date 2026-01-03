@@ -10,12 +10,12 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 // --- SÉCURITÉ ---
 // Redirection immédiate si l'utilisateur n'est pas connecté OU n'est pas admin
-/*
+
 if (empty($_SESSION['user_id']) || ($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: login.php');
     exit;
 }
-*/
+
 
 $controller = new AdminController();
 $message = null;
