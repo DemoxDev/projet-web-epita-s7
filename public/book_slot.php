@@ -1,13 +1,12 @@
 <?php
+declare(strict_types=1);
+session_start();
+
 require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\AppointmentModel;
 
 header('Content-Type: application/json');
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 
 $response = ['success' => false, 'message' => 'An unknown error occurred.'];
 

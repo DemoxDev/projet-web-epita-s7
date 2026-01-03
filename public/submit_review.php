@@ -1,11 +1,10 @@
 <?php
+declare(strict_types=1);
+session_start();
+
 require_once __DIR__ . '/../bootstrap.php';
 
 use App\Models\ReviewModel;
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
