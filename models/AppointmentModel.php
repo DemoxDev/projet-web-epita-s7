@@ -129,6 +129,22 @@ class AppointmentModel
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
+    public function findUpcomingByStudent(int $studentId, int $limit = 3): array
+    {
+        $stmt = getDbConnection()->prepare('
+            SELECT a.*, u.name as teacher_name
+            FROM appointments a
+            JOIN users u ON a.teacher_id = u.id
+            WHERE a.student_id = :student_id AND a.start_time > NOW() AND a.status = \'booked\'
+            ORDER BY a.start_time ASC
+            LIMIT :limit
+        ');
+        $stmt->bindValue(':student_id', $studentId, \PDO::PARAM_INT);
+        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
     public function create(array $data): int
     {
         $stmt = getDbConnection()->prepare('
