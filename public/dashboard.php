@@ -59,12 +59,23 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="col-md-8">
         <div class="card shadow-sm border-0 h-100">
             <div class="card-body">
-                <h2 class="h5">Prochaines étapes</h2>
-                <ol class="mb-0">
-                    <li>Brancher FullCalendar pour la gestion des créneaux.</li>
-                    <li>Créer les modèles Appointment/Review.</li>
-                    <li>Ajouter le panneau d'administration pour la modération.</li>
-                </ol>
+                <h2 class="h5">Actions rapides</h2>
+                <ul class="mb-0">
+                    <?php $role = $_SESSION['user_role'] ?? ''; ?>
+                    <?php if ($role === 'admin'): ?>
+                        <li><a href="admin.php" class="link-primary text-decoration-none">Ouvrir le panel d'administration</a></li>
+                        <li><a href="teachers_list.php" class="link-primary text-decoration-none">Parcourir les professeurs</a></li>
+                        <li><a href="dashboard.php" class="link-primary text-decoration-none">Retour au tableau de bord</a></li>
+                    <?php elseif ($role === 'teacher'): ?>
+                        <li><a href="teacher_calendar.php" class="link-primary text-decoration-none">Gérer mon calendrier</a></li>
+                        <li><a href="teacher_messages.php" class="link-primary text-decoration-none">Consulter mes messages</a></li>
+                        <li><a href="teacher_courses.php" class="link-primary text-decoration-none">Mes cours et étudiants</a></li>
+                    <?php else: ?>
+                        <li><a href="teachers_list.php" class="link-primary text-decoration-none">Réserver un cours</a></li>
+                        <li><a href="my_schedule.php" class="link-primary text-decoration-none">Voir mon planning</a></li>
+                        <li><a href="dashboard.php" class="link-primary text-decoration-none">Tableau de bord</a></li>
+                    <?php endif; ?>
+                </ul>
             </div>
         </div>
     </div>
