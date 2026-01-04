@@ -18,23 +18,53 @@ Create `.env.local` file in project root:
 
 ```powershell
 @"
-DB_HOST=localhost
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_HOST=db
 DB_PORT=3306
-DB_NAME=projet_web_3
-DB_USER=musicSchool
-DB_PASS=N!zXbEGcVjf36*X7W5nR
+DB_NAME=db
+DB_USER=db
+DB_PASS=db
 DB_CHARSET=utf8mb4
+DB_SOCKET=
+
+SMTP_MODE=smtp
+SMTP_HOST=mailpit
+SMTP_PORT=1025
+SMTP_SECURITY=null
+SMTP_USER=null
+SMTP_PASS=null
+
+MAIL_FROM=no-reply@localhost
+MAIL_FROM_NAME="Système Inscription"
 "@ | Out-File -FilePath .env.local -Encoding utf8
 ```
 
 Or manually create `.env.local` with:
 ```env
-DB_HOST=localhost
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_HOST=db
 DB_PORT=3306
-DB_NAME=projet_web_3
-DB_USER=musicSchool
-DB_PASS=N!zXbEGcVjf36*X7W5nR
+DB_NAME=db
+DB_USER=db
+DB_PASS=db
 DB_CHARSET=utf8mb4
+DB_SOCKET=
+
+SMTP_MODE=smtp
+SMTP_HOST=mailpit
+SMTP_PORT=1025
+SMTP_SECURITY=null
+SMTP_USER=null
+SMTP_PASS=null
+
+MAIL_FROM=no-reply@localhost
+MAIL_FROM_NAME="Système Inscription"
 ```
 
 ## 3. Start PHP Server
