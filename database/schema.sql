@@ -12,6 +12,8 @@ CREATE TABLE users (
     bio TEXT NULL,
     hourly_rate DECIMAL(8,2) NULL,
     status ENUM('active', 'suspended') NOT NULL DEFAULT 'active',
+    password_reset_token VARCHAR(64) NULL,
+    password_reset_expires_at DATETIME NULL,
     verification_token VARCHAR(64) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP

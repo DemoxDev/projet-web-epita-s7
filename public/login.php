@@ -51,7 +51,8 @@ Layout::renderHeader($pageTitle);
                 </div>
             </form>
             <div class="mt-4 text-center">
-                <p class="mb-0">Pas encore de compte ? <a href="register.php">Inscrivez-vous</a></p>
+                <p class="mb-1">Pas encore de compte ? <a href="register.php">Inscrivez-vous</a></p>
+                <p class="mb-0"><a href="forgot_password.php">Mot de passe oublié ?</a></p>
             </div>
         </div>
     </div>
