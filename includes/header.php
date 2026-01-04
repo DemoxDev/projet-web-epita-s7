@@ -16,20 +16,20 @@ if (session_status() === PHP_SESSION_NONE) {
 <body>
 <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom mb-4">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/public/index.php">Music School</a>
+    <a class="navbar-brand" href="/index.php">Music School</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <?php if (!empty($_SESSION['user_role'])): ?>
-            <li class="nav-item"><a class="nav-link" href="/public/dashboard.php">Tableau de bord</a></li>
-            <li class="nav-item"><a class="nav-link" href="/public/teachers_list.php">Nos professeurs</a></li>
-            <li class="nav-item"><a class="nav-link" href="/public/my_schedule.php">Mon planning</a></li>
-            <li class="nav-item"><a class="nav-link" href="/public/logout.php">Se déconnecter</a></li>
+            <li class="nav-item"><a class="nav-link" href="/dashboard.php">Tableau de bord</a></li>
+            <li class="nav-item"><a class="nav-link" href="/teachers_list.php">Nos professeurs</a></li>
+            <li class="nav-item"><a class="nav-link" href="/my_schedule.php">Mon planning</a></li>
+            <li class="nav-item"><a class="nav-link" href="/logout.php">Se déconnecter</a></li>
         <?php else: ?>
-            <li class="nav-item"><a class="nav-link" href="/public/login.php">Connexion</a></li>
-            <li class="nav-item"><a class="nav-link" href="/public/register.php">Inscription</a></li>
+            <li class="nav-item"><a class="nav-link" href="/login.php">Connexion</a></li>
+            <li class="nav-item"><a class="nav-link" href="/register.php">Inscription</a></li>
         <?php endif; ?>
       </ul>
     </div>

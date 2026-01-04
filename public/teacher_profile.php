@@ -54,9 +54,9 @@ Layout::renderHeader($pageTitle);
                 <?php foreach ($reviews as $review): ?>
                     <div class="card mb-3">
                         <div class="card-body">
-                            <h5 class="card-title">Note: <?php echo htmlspecialchars($review['rating']); ?>/5</h5>
+                            <h5 class="card-title">Note: <?php echo htmlspecialchars((string)$review['rating'], ENT_QUOTES, 'UTF-8'); ?>/5</h5>
                             <p class="card-text"><?php echo htmlspecialchars($review['comment']); ?></p>
-                            <small class="text-muted">Par l'étudiant #<?php echo htmlspecialchars($review['student_id']); ?> le <?php echo date('d/m/Y', strtotime($review['created_at'])); ?></small>
+                            <small class="text-muted">Par l'étudiant #<?php echo htmlspecialchars((string)$review['student_id'], ENT_QUOTES, 'UTF-8'); ?> le <?php echo date('d/m/Y', strtotime($review['created_at'])); ?></small>
                         </div>
                     </div>
                 <?php endforeach; ?>

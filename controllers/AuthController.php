@@ -196,7 +196,7 @@ class AuthController
     {
         $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-        $base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/public/index.php'), '/');
+        $base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'), '/');
         return sprintf('%s://%s%s/verify.php?token=%s', $protocol, $host, $base, $token);
     }
 

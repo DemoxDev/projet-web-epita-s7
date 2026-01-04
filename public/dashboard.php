@@ -21,7 +21,7 @@ if ($_SESSION['user_role'] === 'student') {
 
 // Fallback for any other roles (e.g., admin)
 $pageTitle = 'Tableau de bord';
-require_once __DIR__ . '/../Includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="row g-4">
     <div class="col-12">
@@ -70,5 +70,5 @@ require_once __DIR__ . '/../Includes/header.php';
     </div>
 </div>
 <?php
-require_once __DIR__ . '/../Includes/footer.php';
+require_once __DIR__ . '/../includes/footer.php';
 
