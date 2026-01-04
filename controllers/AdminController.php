@@ -46,6 +46,33 @@ class AdminController
     }
 
     /**
+     * Récupère tous les cours avec le nom du prof (avec recherche optionnelle)
+     */
+    public function getAllCourses(?string $search = null): array
+    {
+        $sql = "
+            SELECT 
+                c.*, 
+                u.name as teacher_name 
+            FROM courses c
+            JOIN users u ON c.teacher_id = u.id
+        ";
+
+        $params = [];
+        if (!empty($search)) {
+            $sql .= " WHERE (c.title LIKE :search_title OR c.description LIKE :search_desc)";
+            $params['search_title'] = "%$search%";
+            $params['search_desc'] = "%$search%";
+        }
+        
+        $sql .= " ORDER BY c.created_at DESC";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
      * Récupère les utilisateurs (avec recherche optionnelle sur le nom)
      */
     public function getAllUsers(?string $search = null): array
@@ -63,6 +90,22 @@ class AdminController
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Supprime un cours
+     */
+    public function deleteCourse(int $courseId): array
+    {
+        try {
+            $sql = "DELETE FROM courses WHERE id = :id";
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute(['id' => $courseId]);
+            
+            return [true, "Le cours a été supprimé avec succès."];
+        } catch (\Exception $e) {
+            return [false, "Erreur lors de la suppression du cours : " . $e->getMessage()];
+        }
     }
 
     /**

@@ -28,6 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $reviewId = (int) ($_POST['review_id'] ?? 0);
         [$isSuccess, $message] = $controller->deleteReview($reviewId);
     }
+    // Action: Supprimer un cours
+    elseif (isset($_POST['action']) && $_POST['action'] === 'delete_course') {
+        $courseId = (int) ($_POST['course_id'] ?? 0);
+        [$isSuccess, $message] = $controller->deleteCourse($courseId);
+    }
     // Action: Supprimer un utilisateur
     elseif (isset($_POST['action']) && $_POST['action'] === 'delete_user') {
         $userId = (int) ($_POST['user_id'] ?? 0);
@@ -46,12 +51,14 @@ $currentView = $_GET['view'] ?? 'reviews'; // Par défaut : onglet avis
 $search = trim($_GET['search'] ?? '');
 
 if ($currentView === 'users') {
-    // Mode Utilisateurs
     $data = $controller->getAllUsers($search);
     $sectionTitle = "Gestion des Utilisateurs";
     $searchPlaceholder = "Rechercher par nom...";
+} elseif ($currentView === 'courses') {
+    $data = $controller->getAllCourses($search);
+    $sectionTitle = "Gestion des Cours";
+    $searchPlaceholder = "Titre ou description...";
 } else {
-    // Mode Avis (défaut)
     $data = $controller->getAllReviews($search);
     $sectionTitle = "Modération des Avis";
     $searchPlaceholder = "Rechercher dans les commentaires...";
@@ -76,7 +83,13 @@ Layout::renderHeader($pageTitle);
             <li class="nav-item">
                 <a class="nav-link <?php echo $currentView === 'reviews' ? 'active' : 'text-secondary'; ?>" 
                    href="?view=reviews">
-                    <i class="fas fa-star me-2"></i>Avis & Commentaires
+                    <i class="fas fa-star me-2"></i>Avis
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?php echo $currentView === 'courses' ? 'active' : 'text-secondary'; ?>" 
+                   href="?view=courses">
+                    <i class="fas fa-book me-2"></i>Cours
                 </a>
             </li>
             <li class="nav-item">
@@ -179,6 +192,65 @@ Layout::renderHeader($pageTitle);
                                                     <input type="hidden" name="action" value="delete_review">
                                                     <input type="hidden" name="review_id" value="<?php echo $review['id']; ?>">
                                                     <button class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    <?php elseif ($currentView === 'courses'): ?>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-3">Créé le</th>
+                                        <th>Titre</th>
+                                        <th>Description</th>
+                                        <th>Professeur</th>
+                                        <th>Niveau</th>
+                                        <th>Prix</th>
+                                        <th class="text-end pe-3">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($data as $course): ?>
+                                        <?php $date = new DateTime($course['created_at']); ?>
+                                        <tr>
+                                            <td class="ps-3 text-nowrap">
+                                                <?php echo $date->format('d/m/Y'); ?>
+                                            </td>
+                                            <td>
+                                                <strong><?php echo htmlspecialchars($course['title'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                                                <?php if (!$course['is_published']): ?>
+                                                    <span class="badge bg-secondary ms-1">Brouillon</span>
+                                                <?php endif; ?>
+                                            </td>
+                                            <td style="max-width: 250px;">
+                                                <small class="text-muted">
+                                                    <?php
+                                                    $desc = $course['description'] ?? '';
+                                                    echo htmlspecialchars(mb_strimwidth($desc, 0, 50, "..."), ENT_QUOTES, 'UTF-8');
+                                                    ?>
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <?php echo htmlspecialchars($course['teacher_name'] ?? 'Inconnu', ENT_QUOTES, 'UTF-8'); ?>
+                                            </td>
+                                            <td>
+                                                <?php echo ucfirst($course['level']); ?>
+                                            </td>
+                                            <td>
+                                                <?php echo number_format((float)$course['price'], 2); ?>€
+                                            </td>
+                                            <td class="text-end pe-3">
+                                                <form method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?\nAttention : Cela détachera les rendez-vous existants de ce cours.');">
+                                                    <input type="hidden" name="action" value="delete_course">
+                                                    <input type="hidden" name="course_id" value="<?php echo $course['id']; ?>">
+                                                    <button class="btn btn-sm btn-outline-danger" title="Supprimer le cours">
                                                         <i class="fas fa-trash-alt"></i>
                                                     </button>
                                                 </form>
