@@ -28,6 +28,23 @@ Layout::renderHeader($pageTitle);
             <br>
             Ce tableau de bord servira à afficher les créneaux, les absences et les commentaires. Branchez vos futurs contrôleurs/calendriers ici.
         </div>
+
+        <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+            <div class="mb-3">
+                <div class="card border-danger shadow-sm">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="text-danger mb-0">
+                                <i class="fas fa-user-shield me-2"></i>Espace Administration
+                            </h5>
+                            <p class="text-muted mb-0 small">Gérer les utilisateurs et modérer les avis.</p>
+                        </div>
+                        <a href="admin.php" class="btn btn-danger">Accéder au panel</a>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+        
     </div>
     <div class="col-md-4">
         <div class="card shadow-sm border-0 h-100">
