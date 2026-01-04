@@ -1,4 +1,6 @@
 <?php
+define('BOOTSTRAP_LOADED', true);
+
 $vendorAutoload = __DIR__ . '/vendor/autoload.php';
 if (file_exists($vendorAutoload)) {
     require_once $vendorAutoload;

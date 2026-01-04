@@ -1,25 +1,27 @@
 <?php
 declare(strict_types=1);
 
-use App\Includes\Layout;
-
 session_start();
-
-require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 if (empty($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
 }
 
-// Redirect teachers to their dashboard
+// Redirect based on user role
 if ($_SESSION['user_role'] === 'teacher') {
     header('Location: teacher_dashboard.php');
     exit;
 }
 
+if ($_SESSION['user_role'] === 'student') {
+    header('Location: student_dashboard.php');
+    exit;
+}
+
+// Fallback for any other roles (e.g., admin)
 $pageTitle = 'Tableau de bord';
-Layout::renderHeader($pageTitle);
+require_once __DIR__ . '/../Includes/header.php';
 ?>
 <div class="row g-4">
     <div class="col-12">
@@ -67,4 +69,6 @@ Layout::renderHeader($pageTitle);
         </div>
     </div>
 </div>
-<?php Layout::renderFooter(); ?>
+<?php
+require_once __DIR__ . '/../Includes/footer.php';
+

@@ -68,6 +68,36 @@ class AppointmentModel
         return $stmt->fetch() ?: null;
     }
 
+    public function book(int $appointmentId, int $studentId): bool
+    {
+        $pdo = getDbConnection();
+        $pdo->beginTransaction();
+
+        try {
+            $stmt = $pdo->prepare('SELECT status FROM appointments WHERE id = :id FOR UPDATE');
+            $stmt->execute(['id' => $appointmentId]);
+            $status = $stmt->fetchColumn();
+
+            if ($status !== 'open') {
+                $pdo->rollBack();
+                return false; // Slot already booked or cancelled
+            }
+
+            $updateStmt = $pdo->prepare('UPDATE appointments SET student_id = :student_id, status = :status WHERE id = :id');
+            $updateStmt->execute([
+                'student_id' => $studentId,
+                'status' => 'booked',
+                'id' => $appointmentId,
+            ]);
+
+            $pdo->commit();
+            return true;
+        } catch (\Exception $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
     public function findUpcoming(int $teacherId, int $limit = 10): array
     {
         $stmt = getDbConnection()->prepare('
@@ -84,6 +114,35 @@ class AppointmentModel
         $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll() ?: [];
+    }
+
+    public function findByStudent(int $studentId): array
+    {
+        $stmt = getDbConnection()->prepare('
+            SELECT a.*, u.name as teacher_name
+            FROM appointments a
+            JOIN users u ON a.teacher_id = u.id
+            WHERE a.student_id = :student_id
+            ORDER BY a.start_time DESC
+        ');
+        $stmt->execute(['student_id' => $studentId]);
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function findUpcomingByStudent(int $studentId, int $limit = 3): array
+    {
+        $stmt = getDbConnection()->prepare('
+            SELECT a.*, u.name as teacher_name
+            FROM appointments a
+            JOIN users u ON a.teacher_id = u.id
+            WHERE a.student_id = :student_id AND a.start_time > NOW() AND a.status = \'booked\'
+            ORDER BY a.start_time ASC
+            LIMIT :limit
+        ');
+        $stmt->bindValue(':student_id', $studentId, \PDO::PARAM_INT);
+        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public function create(array $data): int
