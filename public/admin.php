@@ -68,9 +68,6 @@ Layout::renderHeader($pageTitle);
                 <h1 class="h3 mb-0">Administration</h1>
                 <p class="text-secondary mb-0">Panneau de contrôle global</p>
             </div>
-            <a href="dashboard.php" class="btn btn-outline-secondary">
-                <i class="fas fa-arrow-left me-2"></i>Retour au dashboard
-            </a>
         </div>
     </div>
 

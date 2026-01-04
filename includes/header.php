@@ -27,10 +27,14 @@ if ($basePath === '/') {
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <?php if (!empty($_SESSION['user_role'])): ?>
+          <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+            <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/admin.php">Administration</a></li>
+          <?php else: ?>
             <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/dashboard.php">Tableau de bord</a></li>
-            <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/teachers_list.php">Nos professeurs</a></li>
-            <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/my_schedule.php">Mon planning</a></li>
-            <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/logout.php">Se déconnecter</a></li>
+          <?php endif; ?>
+          <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/teachers_list.php">Nos professeurs</a></li>
+          <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/my_schedule.php">Mon planning</a></li>
+          <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/logout.php">Se déconnecter</a></li>
         <?php else: ?>
             <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/login.php">Connexion</a></li>
             <li class="nav-item"><a class="nav-link" href="<?php echo $basePath; ?>/register.php">Inscription</a></li>

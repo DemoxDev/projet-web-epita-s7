@@ -19,7 +19,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
 
     if ($isSuccess) {
-        header('Location: dashboard.php');
+        $role = $_SESSION['user_role'] ?? '';
+        if ($role === 'admin') {
+            header('Location: admin.php');
+        } elseif ($role === 'teacher') {
+            header('Location: teacher_dashboard.php');
+        } elseif ($role === 'student') {
+            header('Location: student_dashboard.php');
+        } else {
+            header('Location: dashboard.php');
+        }
         exit;
     }
 }

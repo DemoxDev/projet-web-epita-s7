@@ -19,6 +19,11 @@ if ($_SESSION['user_role'] === 'student') {
     exit;
 }
 
+if ($_SESSION['user_role'] === 'admin') {
+    header('Location: admin.php');
+    exit;
+}
+
 // Fallback for any other roles (e.g., admin)
 $pageTitle = 'Tableau de bord';
 require_once __DIR__ . '/../includes/header.php';
