@@ -13,7 +13,7 @@ class AdminController
 
     public function __construct()
     {
-        // CORRECTION : On utilise la fonction existante du projet au lieu de la classe introuvable
+        // On utilise la fonction existante du projet au lieu de la classe introuvable
         $this->db = getDbConnection();
     }
 
