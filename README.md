@@ -13,7 +13,7 @@ Créer un panel d'administration pour modérer les comptes et les commentaires
 
 ## 1. Vue d'ensemble
 
-Cette application fournit un squelette MVC léger pour le projet « Music School ». Elle cible un hébergement Apache/PHP 8.1+ et une base MariaDB nommée `projet_web_3`. L'objectif est de proposer aux professeurs et aux élèves une interface commune pour gérer inscriptions, créneaux, absences et avis, tout en restant facilement extensible.
+Cette application est un MVC léger pour le projet « Music School ». Elle cible un hébergement Apache/PHP 8.1+ et une base MariaDB nommée `projet_web_3`. L'objectif est de proposer aux professeurs et aux élèves une interface commune pour gérer inscriptions, créneaux, absences et avis, tout en restant facilement extensible.
 
 ### Pile technique principale
 
